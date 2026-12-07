@@ -40,14 +40,46 @@ AC_API_EXPORT EnumText EnumUtils<Races>::ToString(Races value)
         case RACE_TAUREN: return { "RACE_TAUREN", "Tauren", "" };
         case RACE_GNOME: return { "RACE_GNOME", "Gnome", "" };
         case RACE_TROLL: return { "RACE_TROLL", "Troll", "" };
+        case RACE_GOBLIN: return { "RACE_GOBLIN", "Goblin", "" };
         case RACE_BLOODELF: return { "RACE_BLOODELF", "Blood Elf", "" };
         case RACE_DRAENEI: return { "RACE_DRAENEI", "Draenei", "" };
+        case RACE_VOID_ELF: return { "RACE_VOID_ELF", "Void Elf", "" };
+        case RACE_VULPERA: return { "RACE_VULPERA", "Vulpera", "" };
+        case RACE_NIGHTBORNE: return { "RACE_NIGHTBORNE", "Nightborne", "" };
+        case RACE_PANDAREN_H: return { "RACE_PANDAREN_H", "Pandaren Horde", "" };
+        case RACE_WORGEN: return { "RACE_WORGEN", "Worgen", "" };
+        case RACE_PANDAREN_A: return { "RACE_PANDAREN_A", "Pandaren Alliance", "" };
+        case RACE_ZANDALARI_TROLL: return { "RACE_ZANDALARI_TROLL", "Zandalari Troll", "" };
+        case RACE_LIGHTFORGED_DRAENEI: return { "RACE_LIGHTFORGED_DRAENEI", "Lightforged Draenei", "" };
+        case RACE_DRACTHYR_A: return { "RACE_DRACTHYR_A", "Dracthyr Alliance", "" };
+        case RACE_DRACTHYR_H: return { "RACE_DRACTHYR_H", "Dracthyr Horde", "" };
+        case RACE_EREDAR: return { "RACE_EREDAR", "Eredar", "" };
+        case RACE_MAGHAR_ORC: return { "RACE_MAGHAR_ORC", "Mag'har Orc", "" };
+        case RACE_HIGHMOUNTAIN_TAUREN: return { "RACE_HIGHMOUNTAIN_TAUREN", "Highmountain Tauren", "" };
+        case RACE_NAGA: return { "RACE_NAGA", "Naga", "" };
+        case RACE_BROKEN: return { "RACE_BROKEN", "Broken", "" };
+        case RACE_KUL_TIRAN: return { "RACE_KUL_TIRAN", "Kul Tiran", "" };
+        case RACE_DARK_IRON_DWARF: return { "RACE_DARK_IRON_DWARF", "Dark Iron Dwarf", "" };
+        case RACE_HARANIR: return { "RACE_HARANIR", "Haranir", "" };
+        case RACE_EARTHEN: return { "RACE_EARTHEN", "Earthen", "" };
+        case RACE_MECHAGNOME: return { "RACE_MECHAGNOME", "Mechagnome", "" };
+        case RACE_GOBLIN_OLD: return { "RACE_GOBLIN_OLD", "RACE_GOBLIN_OLD", "" };
+        case RACE_VRYKUL: return { "RACE_VRYKUL", "RACE_VRYKUL", "" };
+        case RACE_FEL_ORC: return { "RACE_FEL_ORC", "RACE_FEL_ORC", "" };
+        case RACE_SKELETON: return { "RACE_SKELETON", "RACE_SKELETON", "" };
+        case RACE_TUSKARR: return { "RACE_TUSKARR", "RACE_TUSKARR", "" };
+        case RACE_FOREST_TROLL: return { "RACE_FOREST_TROLL", "RACE_FOREST_TROLL", "" };
+        case RACE_TAUNKA: return { "RACE_TAUNKA", "RACE_TAUNKA", "" };
+        case RACE_NORTHREND_SKELETON: return { "RACE_NORTHREND_SKELETON", "RACE_NORTHREND_SKELETON", "" };
+        case RACE_ICE_TROLL: return { "RACE_ICE_TROLL", "RACE_ICE_TROLL", "" };
+        case RACE_GILNEAN: return { "RACE_GILNEAN", "Gilnean", "" };
+        case RACE_VISAGE: return { "RACE_VISAGE", "Visage", "" };
         default: throw std::out_of_range("value");
     }
 }
 
 template <>
-AC_API_EXPORT std::size_t EnumUtils<Races>::Count() { return 10; }
+AC_API_EXPORT std::size_t EnumUtils<Races>::Count() { return 42; }
 
 template <>
 AC_API_EXPORT Races EnumUtils<Races>::FromIndex(std::size_t index)
@@ -62,8 +94,40 @@ AC_API_EXPORT Races EnumUtils<Races>::FromIndex(std::size_t index)
         case 5: return RACE_TAUREN;
         case 6: return RACE_GNOME;
         case 7: return RACE_TROLL;
-        case 8: return RACE_BLOODELF;
-        case 9: return RACE_DRAENEI;
+        case 8: return RACE_GOBLIN;
+        case 9: return RACE_BLOODELF;
+        case 10: return RACE_DRAENEI;
+        case 11: return RACE_VOID_ELF;
+        case 12: return RACE_VULPERA;
+        case 13: return RACE_NIGHTBORNE;
+        case 14: return RACE_PANDAREN_H;
+        case 15: return RACE_WORGEN;
+        case 16: return RACE_PANDAREN_A;
+        case 17: return RACE_ZANDALARI_TROLL;
+        case 18: return RACE_LIGHTFORGED_DRAENEI;
+        case 19: return RACE_DRACTHYR_A;
+        case 20: return RACE_DRACTHYR_H;
+        case 21: return RACE_EREDAR;
+        case 22: return RACE_MAGHAR_ORC;
+        case 23: return RACE_HIGHMOUNTAIN_TAUREN;
+        case 24: return RACE_NAGA;
+        case 25: return RACE_BROKEN;
+        case 26: return RACE_KUL_TIRAN;
+        case 27: return RACE_DARK_IRON_DWARF;
+        case 28: return RACE_HARANIR;
+        case 29: return RACE_EARTHEN;
+        case 30: return RACE_MECHAGNOME;
+        case 31: return RACE_GOBLIN_OLD;
+        case 32: return RACE_VRYKUL;
+        case 33: return RACE_FEL_ORC;
+        case 34: return RACE_SKELETON;
+        case 35: return RACE_TUSKARR;
+        case 36: return RACE_FOREST_TROLL;
+        case 37: return RACE_TAUNKA;
+        case 38: return RACE_NORTHREND_SKELETON;
+        case 39: return RACE_ICE_TROLL;
+        case 40: return RACE_GILNEAN;
+        case 41: return RACE_VISAGE;
         default: throw std::out_of_range("index");
     }
 }
@@ -81,8 +145,40 @@ AC_API_EXPORT std::size_t EnumUtils<Races>::ToIndex(Races value)
         case RACE_TAUREN: return 5;
         case RACE_GNOME: return 6;
         case RACE_TROLL: return 7;
-        case RACE_BLOODELF: return 8;
-        case RACE_DRAENEI: return 9;
+        case RACE_GOBLIN: return 8;
+        case RACE_BLOODELF: return 9;
+        case RACE_DRAENEI: return 10;
+        case RACE_VOID_ELF: return 11;
+        case RACE_VULPERA: return 12;
+        case RACE_NIGHTBORNE: return 13;
+        case RACE_PANDAREN_H: return 14;
+        case RACE_WORGEN: return 15;
+        case RACE_PANDAREN_A: return 16;
+        case RACE_ZANDALARI_TROLL: return 17;
+        case RACE_LIGHTFORGED_DRAENEI: return 18;
+        case RACE_DRACTHYR_A: return 19;
+        case RACE_DRACTHYR_H: return 20;
+        case RACE_EREDAR: return 21;
+        case RACE_MAGHAR_ORC: return 22;
+        case RACE_HIGHMOUNTAIN_TAUREN: return 23;
+        case RACE_NAGA: return 24;
+        case RACE_BROKEN: return 25;
+        case RACE_KUL_TIRAN: return 26;
+        case RACE_DARK_IRON_DWARF: return 27;
+        case RACE_HARANIR: return 28;
+        case RACE_EARTHEN: return 29;
+        case RACE_MECHAGNOME: return 30;
+        case RACE_GOBLIN_OLD: return 31;
+        case RACE_VRYKUL: return 32;
+        case RACE_FEL_ORC: return 33;
+        case RACE_SKELETON: return 34;
+        case RACE_TUSKARR: return 35;
+        case RACE_FOREST_TROLL: return 36;
+        case RACE_TAUNKA: return 37;
+        case RACE_NORTHREND_SKELETON: return 38;
+        case RACE_ICE_TROLL: return 39;
+        case RACE_GILNEAN: return 40;
+        case RACE_VISAGE: return 41;
         default: throw std::out_of_range("value");
     }
 }

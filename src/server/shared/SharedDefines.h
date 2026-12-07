@@ -67,55 +67,121 @@ enum Gender
 // EnumUtils: DESCRIBE THIS
 enum Races
 {
-    RACE_NONE               = 0,  // SKIP
-    RACE_HUMAN              = 1,  // TITLE Human
-    RACE_ORC                = 2,  // TITLE Orc
-    RACE_DWARF              = 3,  // TITLE Dwarf
-    RACE_NIGHTELF           = 4,  // TITLE Night Elf
-    RACE_UNDEAD_PLAYER      = 5,  // TITLE Undead
-    RACE_TAUREN             = 6,  // TITLE Tauren
-    RACE_GNOME              = 7,  // TITLE Gnome
-    RACE_TROLL              = 8,  // TITLE Troll
-    //RACE_GOBLIN             = 9,
-    RACE_BLOODELF           = 10, // TITLE Blood Elf
-    RACE_DRAENEI            = 11 //, TITLE Draenei
-    //RACE_FEL_ORC        = 12,
-    //RACE_NAGA           = 13,
-    //RACE_BROKEN         = 14,
-    //RACE_SKELETON       = 15,
-    //RACE_VRYKUL         = 16,
-    //RACE_TUSKARR        = 17,
-    //RACE_FOREST_TROLL   = 18,
-    //RACE_TAUNKA         = 19,
-    //RACE_NORTHREND_SKELETON = 20,
-    //RACE_ICE_TROLL      = 21
+    RACE_NONE                = 0,   // SKIP
+    RACE_HUMAN               = 1,   // TITLE Human
+    RACE_ORC                 = 2,   // TITLE Orc
+    RACE_DWARF               = 3,   // TITLE Dwarf
+    RACE_NIGHTELF            = 4,   // TITLE Night Elf
+    RACE_UNDEAD_PLAYER       = 5,   // TITLE Undead
+    RACE_TAUREN              = 6,   // TITLE Tauren
+    RACE_GNOME               = 7,   // TITLE Gnome
+    RACE_TROLL               = 8,   // TITLE Troll
+    RACE_GOBLIN              = 9,   // TITLE Goblin
+    RACE_BLOODELF            = 10,  // TITLE Blood Elf
+    RACE_DRAENEI             = 11,  // TITLE Draenei
+    RACE_VOID_ELF            = 12,  // TITLE Void Elf
+    RACE_VULPERA             = 13,  // TITLE Vulpera
+    RACE_NIGHTBORNE          = 14,  // TITLE Nightborne
+    RACE_PANDAREN_H          = 15,  // TITLE Pandaren Horde
+    RACE_WORGEN              = 16,  // TITLE Worgen
+    RACE_PANDAREN_A          = 17,  // TITLE Pandaren Alliance
+    RACE_ZANDALARI_TROLL     = 18,  // TITLE Zandalari Troll
+    RACE_LIGHTFORGED_DRAENEI = 19,  // TITLE Lightforged Draenei
+    RACE_DRACTHYR_A          = 20,  // TITLE Dracthyr Alliance
+    RACE_DRACTHYR_H          = 21,  // TITLE Dracthyr Horde
+    RACE_EREDAR              = 22,  // TITLE Eredar
+    RACE_MAGHAR_ORC          = 23,  // TITLE Mag'har Orc
+    RACE_HIGHMOUNTAIN_TAUREN = 24,  // TITLE Highmountain Tauren
+    RACE_NAGA                = 25,  // TITLE Naga
+    RACE_BROKEN              = 26,  // TITLE Broken
+    RACE_KUL_TIRAN           = 27,  // TITLE Kul Tiran
+    RACE_DARK_IRON_DWARF     = 28,  // TITLE Dark Iron Dwarf
+    RACE_HARANIR             = 29,  // TITLE Haranir
+    RACE_EARTHEN             = 30,  // TITLE Earthen
+    RACE_MECHAGNOME          = 31,  // TITLE Mechagnome
+    RACE_GOBLIN_OLD          = 33,
+    RACE_VRYKUL              = 46,
+    RACE_FEL_ORC             = 47,
+    RACE_SKELETON            = 48,
+    RACE_TUSKARR             = 49,
+    RACE_FOREST_TROLL        = 50,
+    RACE_TAUNKA              = 51,
+    RACE_NORTHREND_SKELETON  = 52,
+    RACE_ICE_TROLL           = 53,
+    RACE_GILNEAN             = 54,  // TITLE Gilnean
+    RACE_VISAGE              = 55,  // TITLE Visage
 };
+
+// FlashWOW Two Forms: the race a race's altered form is drawn as (must match the client's AlteredForm.h).
+inline uint8 AlteredFormRace(uint8 race)
+{
+    switch (race)
+    {
+        case RACE_WORGEN: return RACE_GILNEAN;
+        case RACE_DRACTHYR_A:
+        case RACE_DRACTHYR_H: return RACE_VISAGE;
+        default: return 0;
+    }
+}
 
 // DisplayRace values from CreatureDisplayInfoExtra.dbc
 enum class DisplayRace : uint8
 {
-    None              = 0,
-    Human             = 1,
-    Orc               = 2,
-    Dwarf             = 3,
-    NightElf          = 4,
-    Undead            = 5,
-    Tauren            = 6,
-    Gnome             = 7,
-    Troll             = 8,
-    Goblin            = 9,
-    BloodElf          = 10,
-    Draenei           = 11,
-    FelOrc            = 12,
-    Naga              = 13,
-    Broken            = 14,
-    Skeleton          = 15,
-    Vrykul            = 16,
-    Tuskarr           = 17,
-    ForestTroll       = 18,
-    Taunka            = 19,
-    NorthrendSkeleton = 20,
-    IceTroll          = 21
+    None               = 0,
+    Human              = 1,
+    Orc                = 2,
+    Dwarf              = 3,
+    NightElf           = 4,
+    Undead             = 5,
+    Tauren             = 6,
+    Gnome              = 7,
+    Troll              = 8,
+    Goblin             = 9,
+    BloodElf           = 10,
+    Draenei            = 11,
+    VoidElf            = 12,
+    Vulpera            = 13,
+    Nightborne         = 14,
+    PandarenH          = 15,
+    Worgen             = 16,
+    PandarenA          = 17,
+    ZandalariTroll     = 18,
+    LightforgedDraenei = 19,
+    DracthyrA          = 20,
+    DracthyrH          = 21,
+    Eredar             = 22,
+    MagharOrc          = 23,
+    HighmountainTauren = 24,
+    Naga               = 25,
+    Broken             = 26,
+    KulTiran           = 27,
+    DarkIronDwarf      = 28,
+    Haranir            = 29,
+    Earthen            = 30,
+    Mechagnome         = 31,
+    GoblinOld          = 33,
+    HumanNPC           = 34,
+    OrcNPC             = 35,
+    DwarfNPC           = 36,
+    NightElfNPC        = 37,
+    TaurenNPC          = 38,
+    GnomeNPC           = 39,
+    TrollNPC           = 40,
+    BloodElfNPC        = 41,
+    DraeneiNPC         = 42,
+    UndeadNPC          = 43,
+    NagaNPC            = 44,
+    BrokenNPC          = 45,
+    Vrykul             = 46,
+    FelOrc             = 47,
+    Skeleton           = 48,
+    Tuskarr            = 49,
+    ForestTroll        = 50,
+    Taunka             = 51,
+    NorthrendSkeleton  = 52,
+    IceTroll           = 53,
+    Gilnean            = 54,
+    Visage             = 55
 };
 
 // Class value is index in ChrClasses.dbc
