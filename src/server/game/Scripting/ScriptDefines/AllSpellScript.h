@@ -81,7 +81,7 @@ public:
      * @param focusId The SpellFocusObject.dbc id the spell requires
      * @return True to cast without the focus object nearby
      */
-    [[nodiscard]] virtual bool CanIgnoreSpellFocus(Spell* /*spell*/, Unit* /*caster*/, uint32 /*focusId*/) { return false; }
+    [[nodiscard]] virtual bool CanIgnoreSpellFocus(Spell* /*spell*/, WorldObject* /*caster*/, uint32 /*focusId*/) { return false; }
 
     /**
      * @brief FlashWOW: lets a script waive one of a spell's tool requirements (Totem or TotemCategory) for a player.
