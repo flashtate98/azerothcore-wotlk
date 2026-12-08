@@ -38,6 +38,8 @@ enum AllSpellHook
     ALLSPELLHOOK_ON_CAST,
     ALLSPELLHOOK_ON_PREPARE,
     ALLSPELLHOOK_ON_IS_AURA_EXCLUSIVE_BY_SPECIFIC_WITH,
+    ALLSPELLHOOK_CAN_IGNORE_SPELL_FOCUS,
+    ALLSPELLHOOK_CAN_IGNORE_TOTEM,
     ALLSPELLHOOK_END
 };
 
@@ -70,6 +72,27 @@ public:
     virtual void OnBeforeAuraRankForLevel(SpellInfo const* /*spellInfo*/, SpellInfo const* /*latestSpellInfo*/, uint8 /*level*/) { }
 
     virtual void OnIsAuraExclusiveBySpecificWith(SpellInfo const* /*spellInfo*/, SpellInfo const* /*otherSpellInfo*/, bool& /*isExclusive*/) { }
+
+    /**
+     * @brief FlashWOW: lets a script waive a spell's spell focus (an anvil, a forge, a cooking fire...) for its caster.
+     *
+     * @param spell The spell being checked
+     * @param caster The caster
+     * @param focusId The SpellFocusObject.dbc id the spell requires
+     * @return True to cast without the focus object nearby
+     */
+    [[nodiscard]] virtual bool CanIgnoreSpellFocus(Spell* /*spell*/, Unit* /*caster*/, uint32 /*focusId*/) { return false; }
+
+    /**
+     * @brief FlashWOW: lets a script waive one of a spell's tool requirements (Totem or TotemCategory) for a player.
+     *
+     * @param spell The spell being checked
+     * @param player The caster
+     * @param totem The required item id, or TotemCategory.dbc id when isCategory
+     * @param isCategory Whether totem is a TotemCategory id
+     * @return True to cast without that tool
+     */
+    [[nodiscard]] virtual bool CanIgnoreTotem(Spell* /*spell*/, Player* /*player*/, uint32 /*totem*/, bool /*isCategory*/) { return false; }
 
     /**
      * @brief This hook called after spell dummy effect

@@ -64,6 +64,16 @@ void ScriptMgr::OnIsAuraExclusiveBySpecificWith(SpellInfo const* spellInfo, Spel
     CALL_ENABLED_HOOKS(AllSpellScript, ALLSPELLHOOK_ON_IS_AURA_EXCLUSIVE_BY_SPECIFIC_WITH, script->OnIsAuraExclusiveBySpecificWith(spellInfo, otherSpellInfo, isExclusive));
 }
 
+bool ScriptMgr::CanIgnoreSpellFocus(Spell* spell, Unit* caster, uint32 focusId)
+{
+    CALL_ENABLED_BOOLEAN_HOOKS_WITH_DEFAULT_FALSE(AllSpellScript, ALLSPELLHOOK_CAN_IGNORE_SPELL_FOCUS, script->CanIgnoreSpellFocus(spell, caster, focusId));
+}
+
+bool ScriptMgr::CanIgnoreTotem(Spell* spell, Player* player, uint32 totem, bool isCategory)
+{
+    CALL_ENABLED_BOOLEAN_HOOKS_WITH_DEFAULT_FALSE(AllSpellScript, ALLSPELLHOOK_CAN_IGNORE_TOTEM, script->CanIgnoreTotem(spell, player, totem, isCategory));
+}
+
 void ScriptMgr::OnDummyEffect(WorldObject* caster, uint32 spellID, SpellEffIndex effIndex, GameObject* gameObjTarget)
 {
     CALL_ENABLED_HOOKS(AllSpellScript, ALLSPELLHOOK_ON_DUMMY_EFFECT_GAMEOBJECT, script->OnDummyEffect(caster, spellID, effIndex, gameObjTarget));

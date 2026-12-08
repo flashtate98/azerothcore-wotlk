@@ -7734,7 +7734,7 @@ SpellCastResult Spell::CheckItems(uint32* param1, uint32* param2)
         {
             if (m_spellInfo->Totem[i] != 0)
             {
-                if (player->HasItemCount(m_spellInfo->Totem[i]))
+                if (player->HasItemCount(m_spellInfo->Totem[i]) || sScriptMgr->CanIgnoreTotem(this, player, m_spellInfo->Totem[i], false))
                 {
                     totems -= 1;
                     continue;
@@ -7752,7 +7752,7 @@ SpellCastResult Spell::CheckItems(uint32* param1, uint32* param2)
         {
             if (m_spellInfo->TotemCategory[i] != 0)
             {
-                if (player->HasItemTotemCategory(m_spellInfo->TotemCategory[i]))
+                if (player->HasItemTotemCategory(m_spellInfo->TotemCategory[i]) || sScriptMgr->CanIgnoreTotem(this, player, m_spellInfo->TotemCategory[i], true))
                 {
                     TotemCategory -= 1;
                     continue;
@@ -8180,7 +8180,7 @@ SpellCastResult Spell::CheckItems(uint32* param1, uint32* param2)
 SpellCastResult Spell::CheckSpellFocus()
 {
     // check spell focus object
-    if (m_spellInfo->RequiresSpellFocus)
+    if (m_spellInfo->RequiresSpellFocus && !sScriptMgr->CanIgnoreSpellFocus(this, m_caster, m_spellInfo->RequiresSpellFocus))
     {
         CellCoord p(Acore::ComputeCellCoord(m_caster->GetPositionX(), m_caster->GetPositionY()));
         Cell cell(p);
