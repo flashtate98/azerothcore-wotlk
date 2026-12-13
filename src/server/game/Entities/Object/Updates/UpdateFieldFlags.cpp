@@ -785,6 +785,22 @@ uint32 UnitUpdateFieldFlags[PLAYER_END] =
     UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_CURRENCYTOKEN_SLOT_1+61
     UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_CURRENCYTOKEN_SLOT_1+62
     UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_CURRENCYTOKEN_SLOT_1+63
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+1
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+2
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+3
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+4
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+5
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+6
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+7
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+8
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+9
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+10
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+11
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+12
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+13
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+14
+    UF_FLAG_PRIVATE,                                        // PLAYER_FIELD_SADDLEBAG_SLOT_1+15
     UF_FLAG_PRIVATE,                                        // PLAYER_FARSIGHT
     UF_FLAG_PRIVATE,                                        // PLAYER_FARSIGHT+1
     UF_FLAG_PRIVATE,                                        // PLAYER__FIELD_KNOWN_TITLES

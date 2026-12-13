@@ -107,8 +107,8 @@ public:
         uint32 freeSlotsForBags = 0;
         bool haveFreeSlot = false;
 
-        // Check backpack
-        for (uint8 slot = INVENTORY_SLOT_ITEM_START; slot < INVENTORY_SLOT_ITEM_END; ++slot)
+        // Check backpack (FlashWOW: then the Alpaca Saddlebags slots, if any)
+        for (uint8 slot = INVENTORY_SLOT_ITEM_START; slot < target->GetSaddlebagSlotEnd(); slot = (uint8(slot + 1) == INVENTORY_SLOT_ITEM_END) ? uint8(SADDLEBAG_SLOT_START) : uint8(slot + 1))
         {
             if (!target->GetItemByPos(INVENTORY_SLOT_BAG_0, slot))
             {

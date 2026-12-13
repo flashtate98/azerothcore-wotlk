@@ -564,8 +564,8 @@ private:
         }
 
         int16 count = 0;
-        // Default bagpack :
-        for (uint8 i = INVENTORY_SLOT_ITEM_START; i < INVENTORY_SLOT_ITEM_END; ++i)
+        // Default bagpack (FlashWOW: then the Alpaca Saddlebags slots, if any):
+        for (uint8 i = INVENTORY_SLOT_ITEM_START; i < playerTarget->GetSaddlebagSlotEnd(); i = (uint8(i + 1) == INVENTORY_SLOT_ITEM_END) ? uint8(SADDLEBAG_SLOT_START) : uint8(i + 1))
         {
             Item* pItem = playerTarget->GetItemByPos(INVENTORY_SLOT_BAG_0, i);
             if (pItem)

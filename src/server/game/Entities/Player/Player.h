@@ -639,7 +639,7 @@ enum PlayerSlots
     // first slot for item stored (in any way in player m_items data)
     PLAYER_SLOT_START           = 0,
     // last+1 slot for item stored (in any way in player m_items data)
-    PLAYER_SLOT_END             = 150,
+    PLAYER_SLOT_END             = 158,                      // FlashWOW: +8 Alpaca Saddlebags slots
     PLAYER_SLOTS_COUNT          = (PLAYER_SLOT_END - PLAYER_SLOT_START)
 };
 
@@ -711,6 +711,12 @@ enum CurrencyTokenSlots                                     // 32 slots
 {
     CURRENCYTOKEN_SLOT_START    = 118,
     CURRENCYTOKEN_SLOT_END      = 150
+};
+
+enum SaddlebagSlots                                         // 8 slots, FlashWOW Vulpera backpack extension
+{
+    SADDLEBAG_SLOT_START        = 150,
+    SADDLEBAG_SLOT_END          = 158
 };
 
 enum EquipmentSetUpdateState
@@ -1260,6 +1266,9 @@ public:
     [[nodiscard]] Item* GetItemByPos(uint8 bag, uint8 slot) const;
     [[nodiscard]] Bag*  GetBagByPos(uint8 slot) const;
     [[nodiscard]] uint32 GetFreeInventorySpace() const;
+    // FlashWOW: Alpaca Saddlebags. Vulpera get 8 extra backpack slots (150-157); for anyone else the range is empty.
+    [[nodiscard]] uint8 GetSaddlebagSlotEnd() const { return getRace(true) == RACE_VULPERA ? uint8(SADDLEBAG_SLOT_END) : uint8(SADDLEBAG_SLOT_START); }
+    [[nodiscard]] bool IsSaddlebagSlot(uint8 slot) const { return slot >= SADDLEBAG_SLOT_START && slot < GetSaddlebagSlotEnd(); }
     [[nodiscard]] inline Item* GetUseableItemByPos(uint8 bag, uint8 slot) const //Does additional check for disarmed weapons
     {
         if (!CanUseAttackType(GetAttackBySlot(slot)))

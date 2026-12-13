@@ -305,7 +305,7 @@ InventoryResult Player::CanUnequipItems(uint32 item, uint32 count) const
                     return EQUIP_ERR_OK;
             }
 
-    for (uint8 i = KEYRING_SLOT_START; i < CURRENCYTOKEN_SLOT_END; ++i)
+    for (uint8 i = KEYRING_SLOT_START; i < SADDLEBAG_SLOT_END; ++i)
         if (Item* pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i))
             if (pItem->GetEntry() == item)
             {
@@ -337,7 +337,7 @@ uint32 Player::GetItemCount(uint32 item, bool inBankAlso, Item* skipItem) const
             if (pItem != skipItem &&  pItem->GetEntry() == item)
                 count += pItem->GetCount();
 
-    for (uint8 i = KEYRING_SLOT_START; i < CURRENCYTOKEN_SLOT_END; ++i)
+    for (uint8 i = KEYRING_SLOT_START; i < SADDLEBAG_SLOT_END; ++i)
         if (Item* pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i))
             if (pItem != skipItem && pItem->GetEntry() == item)
                 count += pItem->GetCount();
@@ -384,7 +384,7 @@ uint32 Player::GetItemCountWithLimitCategory(uint32 limitCategory, Item* skipIte
                     if (pProto->ItemLimitCategory == limitCategory)
                         count += pItem->GetCount();
 
-    for (int i = KEYRING_SLOT_START; i < CURRENCYTOKEN_SLOT_END; ++i)
+    for (int i = KEYRING_SLOT_START; i < SADDLEBAG_SLOT_END; ++i)
         if (Item* pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i))
             if (pItem != skipItem)
                 if (ItemTemplate const* pProto = pItem->GetTemplate())
@@ -416,7 +416,7 @@ Item* Player::GetItemByGuid(ObjectGuid guid) const
             if (pItem->GetGUID() == guid)
                 return pItem;
 
-    for (uint8 i = KEYRING_SLOT_START; i < CURRENCYTOKEN_SLOT_END; ++i)
+    for (uint8 i = KEYRING_SLOT_START; i < SADDLEBAG_SLOT_END; ++i)
         if (Item* pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i))
             if (pItem->GetGUID() == guid)
                 return pItem;
@@ -452,7 +452,7 @@ Item* Player::GetItemByPos(uint16 pos) const
 
 Item* Player::GetItemByPos(uint8 bag, uint8 slot) const
 {
-    if (bag == INVENTORY_SLOT_BAG_0 && (slot < BANK_SLOT_BAG_END || (slot >= KEYRING_SLOT_START && slot < CURRENCYTOKEN_SLOT_END)))
+    if (bag == INVENTORY_SLOT_BAG_0 && (slot < BANK_SLOT_BAG_END || (slot >= KEYRING_SLOT_START && slot < SADDLEBAG_SLOT_END)))
         return m_items[slot];
     else if (Bag* pBag = GetBagByPos(bag))
         return pBag->GetItemByPos(slot);
@@ -479,6 +479,11 @@ uint32 Player::GetFreeInventorySpace() const
         if (!item)
             freeSpace += 1;
     }
+
+    // FlashWOW: Alpaca Saddlebags
+    for (uint8 slot = SADDLEBAG_SLOT_START; slot < GetSaddlebagSlotEnd(); ++slot)
+        if (!GetItemByPos(INVENTORY_SLOT_BAG_0, slot))
+            freeSpace += 1;
 
     // Check bags
     for (uint8 i = INVENTORY_SLOT_BAG_START; i < INVENTORY_SLOT_BAG_END; i++)
@@ -567,7 +572,7 @@ bool Player::IsInventoryPos(uint8 bag, uint8 slot)
         return true;
     if (bag >= INVENTORY_SLOT_BAG_START && bag < INVENTORY_SLOT_BAG_END)
         return true;
-    if (bag == INVENTORY_SLOT_BAG_0 && (slot >= KEYRING_SLOT_START && slot < CURRENCYTOKEN_SLOT_END))
+    if (bag == INVENTORY_SLOT_BAG_0 && (slot >= KEYRING_SLOT_START && slot < SADDLEBAG_SLOT_END))
         return true;
     return false;
 }
@@ -627,6 +632,10 @@ bool Player::IsValidPos(uint8 bag, uint8 slot, bool explicit_pos)
         if (slot >= INVENTORY_SLOT_ITEM_START && slot < INVENTORY_SLOT_ITEM_END)
             return true;
 
+        // FlashWOW: Alpaca Saddlebags (Vulpera only)
+        if (IsSaddlebagSlot(slot))
+            return true;
+
         // keyring slots
         if (slot >= KEYRING_SLOT_START && slot < KEYRING_SLOT_END)
             return true;
@@ -670,7 +679,7 @@ bool Player::HasItemCount(uint32 item, uint32 count, bool inBankAlso) const
                 return true;
         }
     }
-    for (uint8 i = KEYRING_SLOT_START; i < CURRENCYTOKEN_SLOT_END; ++i)
+    for (uint8 i = KEYRING_SLOT_START; i < SADDLEBAG_SLOT_END; ++i)
     {
         Item* pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i);
         if (pItem && pItem->GetEntry() == item && !pItem->IsInTrade())
@@ -867,7 +876,7 @@ bool Player::HasItemTotemCategory(uint32 TotemCategory) const
         if (pItem && IsTotemCategoryCompatiableWith(pItem->GetTemplate(), TotemCategory))
             return true;
     }
-    for (uint8 i = KEYRING_SLOT_START; i < CURRENCYTOKEN_SLOT_END; ++i)
+    for (uint8 i = KEYRING_SLOT_START; i < SADDLEBAG_SLOT_END; ++i)
     {
         pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i);
         if (pItem && IsTotemCategoryCompatiableWith(pItem->GetTemplate(), TotemCategory))
@@ -940,7 +949,8 @@ InventoryResult Player::CanStoreItem_InSpecificSlot(uint8 bag, uint8 slot, ItemP
                 return EQUIP_ERR_ITEM_DOESNT_GO_INTO_BAG;
 
             // prevent cheating
-            if ((slot >= BUYBACK_SLOT_START && slot < BUYBACK_SLOT_END) || slot >= PLAYER_SLOT_END)
+            if ((slot >= BUYBACK_SLOT_START && slot < BUYBACK_SLOT_END) || slot >= PLAYER_SLOT_END
+                || (slot >= SADDLEBAG_SLOT_START && !IsSaddlebagSlot(slot)))
                 return EQUIP_ERR_ITEM_DOESNT_GO_INTO_BAG;
         }
         else
@@ -1063,11 +1073,12 @@ InventoryResult Player::CanStoreItem_InInventorySlots(uint8 slot_begin, uint8 sl
     if (pSrcItem && pSrcItem->IsNotEmptyBag())
         return EQUIP_ERR_CAN_ONLY_DO_WITH_EMPTY_BAGS;
 
-    for (uint32 j = slot_begin; j < slot_end; j++)
+    // returns true once everything is placed
+    auto tryStore = [&](uint32 j) -> bool
     {
         // skip specific slot already processed in first called CanStoreItem_InSpecificSlot
         if (INVENTORY_SLOT_BAG_0 == skip_bag && j == skip_slot)
-            continue;
+            return false;
 
         Item* pItem2 = GetItemByPos(INVENTORY_SLOT_BAG_0, j);
 
@@ -1077,7 +1088,7 @@ InventoryResult Player::CanStoreItem_InInventorySlots(uint8 slot_begin, uint8 sl
 
         // if merge skip empty, if !merge skip non-empty
         if ((pItem2 != nullptr) != merge)
-            continue;
+            return false;
 
         uint32 need_space = pProto->GetMaxStackSize();
 
@@ -1086,7 +1097,7 @@ InventoryResult Player::CanStoreItem_InInventorySlots(uint8 slot_begin, uint8 sl
             // can be merged at least partly
             uint8 res  = pItem2->CanBeMergedPartlyWith(pProto);
             if (res != EQUIP_ERR_OK)
-                continue;
+                return false;
 
             // descrease at current stacksize
             need_space -= pItem2->GetCount();
@@ -1102,9 +1113,22 @@ InventoryResult Player::CanStoreItem_InInventorySlots(uint8 slot_begin, uint8 sl
             count -= need_space;
 
             if (count == 0)
-                return EQUIP_ERR_OK;
+                return true;
         }
-    }
+        return false;
+    };
+
+    for (uint32 j = slot_begin; j < slot_end; j++)
+        if (tryStore(j))
+            return EQUIP_ERR_OK;
+
+    // FlashWOW: Alpaca Saddlebags. A request for the backpack also covers the Vulpera saddlebag slots,
+    // which come after the regular 16 so they fill last.
+    if (slot_begin == INVENTORY_SLOT_ITEM_START && slot_end == INVENTORY_SLOT_ITEM_END)
+        for (uint32 j = SADDLEBAG_SLOT_START; j < GetSaddlebagSlotEnd(); j++)
+            if (tryStore(j))
+                return EQUIP_ERR_OK;
+
     return EQUIP_ERR_OK;
 }
 
@@ -1553,26 +1577,29 @@ InventoryResult Player::CanStoreItems(Item** items, int count, uint32* itemLimit
     // fill space tables, creating a mock-up of the player's inventory
 
     // counts
-    uint32 inventoryCounts[INVENTORY_SLOT_ITEM_END - INVENTORY_SLOT_ITEM_START] = {};
+    // FlashWOW: the backpack mock-up also holds the 8 Alpaca Saddlebags slots after the regular 16
+    uint32 const backpackSize = (INVENTORY_SLOT_ITEM_END - INVENTORY_SLOT_ITEM_START) + (GetSaddlebagSlotEnd() - SADDLEBAG_SLOT_START);
+    auto backpackSlot = [](uint32 k) -> uint8 { return k < uint32(INVENTORY_SLOT_ITEM_END - INVENTORY_SLOT_ITEM_START) ? uint8(INVENTORY_SLOT_ITEM_START + k) : uint8(SADDLEBAG_SLOT_START + k - (INVENTORY_SLOT_ITEM_END - INVENTORY_SLOT_ITEM_START)); };
+    uint32 inventoryCounts[(INVENTORY_SLOT_ITEM_END - INVENTORY_SLOT_ITEM_START) + (SADDLEBAG_SLOT_END - SADDLEBAG_SLOT_START)] = {};
     uint32 bagCounts[INVENTORY_SLOT_BAG_END - INVENTORY_SLOT_BAG_START][MAX_BAG_SIZE] = {};
     uint32 keyringCounts[KEYRING_SLOT_END - KEYRING_SLOT_START] = {};
     uint32 currencyCounts[CURRENCYTOKEN_SLOT_END - CURRENCYTOKEN_SLOT_START] = {};
 
     // Item pointers
-    Item* inventoryPointers[INVENTORY_SLOT_ITEM_END - INVENTORY_SLOT_ITEM_START] = {};
+    Item* inventoryPointers[(INVENTORY_SLOT_ITEM_END - INVENTORY_SLOT_ITEM_START) + (SADDLEBAG_SLOT_END - SADDLEBAG_SLOT_START)] = {};
     Item* bagPointers[INVENTORY_SLOT_BAG_END - INVENTORY_SLOT_BAG_START][MAX_BAG_SIZE] = {};
     Item* keyringPointers[KEYRING_SLOT_END - KEYRING_SLOT_START] = {};
     Item* currencyPointers[CURRENCYTOKEN_SLOT_END - CURRENCYTOKEN_SLOT_START] = {};
 
     // filling inventory
-    for (uint8 i = INVENTORY_SLOT_ITEM_START; i < INVENTORY_SLOT_ITEM_END; i++)
+    for (uint32 k = 0; k < backpackSize; k++)
     {
         // build items in stock backpack
-        item2 = GetItemByPos(INVENTORY_SLOT_BAG_0, i);
+        item2 = GetItemByPos(INVENTORY_SLOT_BAG_0, backpackSlot(k));
         if (item2 && !item2->IsInTrade())
         {
-            inventoryCounts[i - INVENTORY_SLOT_ITEM_START] = item2->GetCount();
-            inventoryPointers[i - INVENTORY_SLOT_ITEM_START] = item2;
+            inventoryCounts[k] = item2->GetCount();
+            inventoryPointers[k] = item2;
         }
     }
 
@@ -1688,14 +1715,14 @@ InventoryResult Player::CanStoreItems(Item** items, int count, uint32* itemLimit
             if (b_found)
                 continue;
 
-            for (int t = INVENTORY_SLOT_ITEM_START; t < INVENTORY_SLOT_ITEM_END; ++t)
+            for (uint32 t = 0; t < backpackSize; ++t)
             {
-                item2 = inventoryPointers[t - INVENTORY_SLOT_ITEM_START];
-                if (item2 && item2->CanBeMergedPartlyWith(pProto) == EQUIP_ERR_OK && inventoryCounts[t - INVENTORY_SLOT_ITEM_START] < pProto->GetMaxStackSize())
+                item2 = inventoryPointers[t];
+                if (item2 && item2->CanBeMergedPartlyWith(pProto) == EQUIP_ERR_OK && inventoryCounts[t] < pProto->GetMaxStackSize())
                 {
-                    inventoryCounts[t - INVENTORY_SLOT_ITEM_START] += remaining_count;
+                    inventoryCounts[t] += remaining_count;
                     remaining_count =
-                        inventoryCounts[t - INVENTORY_SLOT_ITEM_START] < pProto->GetMaxStackSize() ? 0 : inventoryCounts[t - INVENTORY_SLOT_ITEM_START] - pProto->GetMaxStackSize();
+                        inventoryCounts[t] < pProto->GetMaxStackSize() ? 0 : inventoryCounts[t] - pProto->GetMaxStackSize();
 
                     b_found = remaining_count == 0;
                     // if no pieces of the stack remain, then stop checking stock bag
@@ -1809,12 +1836,12 @@ InventoryResult Player::CanStoreItems(Item** items, int count, uint32* itemLimit
 
         // search free slot
         bool b_found = false;
-        for (int t = INVENTORY_SLOT_ITEM_START; t < INVENTORY_SLOT_ITEM_END; ++t)
+        for (uint32 t = 0; t < backpackSize; ++t)
         {
-            if (inventoryCounts[t - INVENTORY_SLOT_ITEM_START] == 0)
+            if (inventoryCounts[t] == 0)
             {
-                inventoryCounts[t - INVENTORY_SLOT_ITEM_START] = remaining_count;
-                inventoryPointers[t - INVENTORY_SLOT_ITEM_START] = item;
+                inventoryCounts[t] = remaining_count;
+                inventoryPointers[t] = item;
 
                 b_found = true;
                 break;
@@ -3257,7 +3284,7 @@ void Player::DestroyItemCount(uint32 itemEntry, uint32 count, bool update, bool 
         }
     }
 
-    for (uint8 i = KEYRING_SLOT_START; i < CURRENCYTOKEN_SLOT_END; ++i)
+    for (uint8 i = KEYRING_SLOT_START; i < SADDLEBAG_SLOT_END; ++i)
     {
         if (Item* item = GetItemByPos(INVENTORY_SLOT_BAG_0, i))
         {
@@ -3424,7 +3451,7 @@ void Player::DestroyZoneLimitedItem(bool update, uint32 new_zone)
             if (pItem->IsLimitedToAnotherMapOrZone(GetMapId(), new_zone))
                 DestroyItem(INVENTORY_SLOT_BAG_0, i, update);
 
-    for (uint8 i = KEYRING_SLOT_START; i < CURRENCYTOKEN_SLOT_END; ++i)
+    for (uint8 i = KEYRING_SLOT_START; i < SADDLEBAG_SLOT_END; ++i)
         if (Item* pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i))
             if (pItem->IsLimitedToAnotherMapOrZone(GetMapId(), new_zone))
                 DestroyItem(INVENTORY_SLOT_BAG_0, i, update);
@@ -3456,6 +3483,12 @@ void Player::DestroyConjuredItems(bool update)
             if (pItem->IsConjuredConsumable())
                 DestroyItem(INVENTORY_SLOT_BAG_0, i, update);
 
+    // FlashWOW: Alpaca Saddlebags
+    for (uint8 i = SADDLEBAG_SLOT_START; i < GetSaddlebagSlotEnd(); i++)
+        if (Item* pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i))
+            if (pItem->IsConjuredConsumable())
+                DestroyItem(INVENTORY_SLOT_BAG_0, i, update);
+
     // in inventory bags
     for (uint8 i = INVENTORY_SLOT_BAG_START; i < INVENTORY_SLOT_BAG_END; i++)
         if (Bag* pBag = GetBagByPos(i))
@@ -3479,7 +3512,7 @@ Item* Player::GetItemByEntry(uint32 entry) const
             if (pItem->GetEntry() == entry)
                 return pItem;
 
-    for (uint8 i = KEYRING_SLOT_START; i < CURRENCYTOKEN_SLOT_END; ++i)
+    for (uint8 i = KEYRING_SLOT_START; i < SADDLEBAG_SLOT_END; ++i)
         if (Item* pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i))
             if (pItem->GetEntry() == entry)
                 return pItem;
@@ -4366,6 +4399,13 @@ void Player::RemoveArenaEnchantments(EnchantmentSlot slot)
     // NOTE: no need to remove these from stats, since these aren't equipped
     // in inventory
     for (uint8 i = INVENTORY_SLOT_ITEM_START; i < INVENTORY_SLOT_ITEM_END; ++i)
+        if (Item* pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i))
+            if (uint32 enchId = pItem->GetEnchantmentId(slot))
+                if (!sSpellMgr->IsArenaAllowedEnchancment(enchId))
+                    pItem->ClearEnchantment(slot);
+
+    // FlashWOW: Alpaca Saddlebags
+    for (uint8 i = SADDLEBAG_SLOT_START; i < GetSaddlebagSlotEnd(); ++i)
         if (Item* pItem = GetItemByPos(INVENTORY_SLOT_BAG_0, i))
             if (uint32 enchId = pItem->GetEnchantmentId(slot))
                 if (!sSpellMgr->IsArenaAllowedEnchancment(enchId))

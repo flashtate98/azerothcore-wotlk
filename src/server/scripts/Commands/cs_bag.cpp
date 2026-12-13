@@ -80,8 +80,8 @@ public:
 
         std::array<uint32, MAX_ITEM_QUALITY> removedItems = { };
 
-        // in inventory
-        for (uint8 i = INVENTORY_SLOT_ITEM_START; i < INVENTORY_SLOT_ITEM_END; ++i)
+        // in inventory (FlashWOW: then the Alpaca Saddlebags slots, if any)
+        for (uint8 i = INVENTORY_SLOT_ITEM_START; i < player->GetSaddlebagSlotEnd(); i = (uint8(i + 1) == INVENTORY_SLOT_ITEM_END) ? uint8(SADDLEBAG_SLOT_START) : uint8(i + 1))
         {
             if (Item* item = player->GetItemByPos(INVENTORY_SLOT_BAG_0, i))
             {
